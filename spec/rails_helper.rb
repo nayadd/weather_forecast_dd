@@ -27,7 +27,7 @@ RSpec.configure do |config|
   config.use_active_record = false
 
   config.include ActiveSupport::Testing::TimeHelpers
-  
+
   # If you enable ActiveRecord support you should uncomment these lines,
   # note if you'd prefer not to run each example within a transaction, you
   # should set use_transactional_fixtures to false.
