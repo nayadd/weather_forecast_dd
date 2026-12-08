@@ -25,8 +25,16 @@ Rails.application.configure do
     config.action_controller.perform_caching = false
   end
 
-  # Change to :null_store to avoid any caching.
-  config.cache_store = :memory_store
+  config.cache_store = :redis_cache_store, {
+    url: ENV.fetch("REDIS_URL", "redis://localhost:6379/1"),
+    connect_timeout: 1,
+    read_timeout: 0.5,
+    write_timeout: 0.5,
+    reconnect_attempts: 1,
+    error_handler: ->(method:, returning:, exception:) {
+      Rails.logger.warn("Redis cache error on #{method}: #{exception.class} - #{exception.message}")
+    }
+  }
 
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
